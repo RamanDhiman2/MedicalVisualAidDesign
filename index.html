@@ -70,6 +70,7 @@
           "Syrup Bottle Label Design",
           "3D Medicine Product Rendering",
           "PCD Pharma Marketing Kit Design",
+          "Pharma Video Editing & Reels",
           "Pharma Meta Ads & Google Ads Management"
         ],
         "hasOfferCatalog": {
@@ -245,10 +246,10 @@ header{position:fixed;inset:14px 0 auto 0;z-index:50}
 .logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#27c7a0);position:relative;display:block}
 .logo i::before,.logo i::after{content:"";position:absolute;background:#fff;border-radius:2px;inset:0;margin:auto}
 .logo i::before{width:14px;height:4px}.logo i::after{width:4px;height:14px}
-.links{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.links{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:var(--muted)}.links a{white-space:nowrap}
 .links a:hover{color:var(--ink)}
 .nav .btn{padding:11px 18px;font-size:14px}
-@media(max-width:860px){.links{display:none}}
+@media(max-width:1080px){.links{display:none}}
 
 /* hero */
 .hero{padding:150px 0 60px;min-height:100svh;display:flex;align-items:center;overflow:hidden}
@@ -301,12 +302,13 @@ header{position:fixed;inset:14px 0 auto 0;z-index:50}
 .card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .card li{padding:8px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;font-weight:500}
 .card .blob{position:absolute;width:190px;height:190px;border-radius:50%;right:-50px;top:-60px;filter:blur(6px);opacity:.55}
-.c1{grid-column:span 3}.c2{grid-column:span 3}.c3{grid-column:span 2}.c4{grid-column:span 2}.c5{grid-column:span 2}.c6{grid-column:span 6}
+.c1,.c2,.c7{grid-column:span 2}.c3{grid-column:span 2}.c4{grid-column:span 2}.c5{grid-column:span 2}.c6{grid-column:span 6}
 .c1 .blob{background:radial-gradient(circle at 30% 30%,#8ee6cf,#d9f2ea)}
 .c2 .blob{background:radial-gradient(circle at 30% 30%,#ffc2b0,#ffe9e2)}
 .c3 .blob{background:radial-gradient(circle at 30% 30%,#d2c7ff,#efeaff)}
 .c4 .blob{background:radial-gradient(circle at 30% 30%,#ffe19a,#fff4d6)}
 .c5 .blob{background:radial-gradient(circle at 30% 30%,#a9d8ff,#e4f3ff)}
+.c7 .blob{background:radial-gradient(circle at 30% 30%,#ffb3d1,#ffe6f0)}
 .c6{background:linear-gradient(120deg,#0d1614,#0b3a30 60%,#0a8f72);color:#fff;border:0;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:40px}
 .c6 p{color:rgba(255,255,255,.72)}.c6 .num{color:#7ff0d0}
 .c6 li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}
@@ -336,6 +338,17 @@ header{position:fixed;inset:14px 0 auto 0;z-index:50}
 .meta span{font-size:12.5px;color:var(--muted);padding:5px 10px;border-radius:999px;background:var(--bg)}
 @media(max-width:900px){.works{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.works{grid-template-columns:1fr}}
+
+.work.wide{grid-column:1/-1}.work.wide .art{aspect-ratio:20/9}.work.wide .meta span{white-space:nowrap}
+@media(max-width:560px){.work.wide .art{aspect-ratio:4/3}.work.wide img{object-position:72% 50%}}
+
+/* video */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel{border-radius:var(--r);background:var(--paper);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
+.reel video{display:block;width:100%;aspect-ratio:9/16;background:#0d1614;object-fit:cover}
+.reel b{display:block;padding:16px 18px;font-family:var(--display);font-size:16px;letter-spacing:-.02em}
+.reels-cta{margin-top:28px}
+@media(max-width:900px){.reels{grid-template-columns:1fr 1fr;gap:12px}.reel b{padding:12px 14px;font-size:14px}}
 
 /* ads */
 .ads{background:var(--paper);border-block:1px solid var(--line)}
@@ -467,6 +480,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a href="pharma-packaging-design/">Packaging</a>
         <a href="pcd-pharma-marketing-kit/">PCD Kit</a>
         <a href="#work">Work</a>
+        <a href="#video">Videos</a>
         <a href="#faq">FAQ</a>
       </div>
       <a href="#contact" class="btn btn-dark">Start a project <span class="arr">↗</span></a>
@@ -513,8 +527,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <article class="card c2 rv" data-tilt><div class="blob"></div><span class="num">02</span><h3>Pharma Packaging &amp; 3D Renders</h3><p>Regulatory compliant medicine mono cartons, blister pack foils, syrup bottle labels, and 3D product renders ready before the first print run.</p><ul><li>Medicine Carton Boxes</li><li>Blister Pack &amp; Foil Design</li><li>Syrup Bottle Labels</li><li>3D Product Renders</li></ul><p style="margin-top:16px"><a href="pharma-packaging-design/" style="color:var(--brand-d);font-weight:600;display:inline-flex;align-items:center;gap:4px">View Packaging Specs &amp; Renders ↗</a></p></article>
       <article class="card c3 rv" data-tilt><div class="blob"></div><span class="num">03</span><h3>PCD Marketing Kit &amp; Stationery</h3><p>Complete promotional inputs and branding kits that make PCD pharma franchise companies look established.</p><ul><li>Visiting Cards &amp; Letterheads</li><li>Prescription Pads &amp; Catch Covers</li><li>Order Books &amp; Glossaries</li></ul><p style="margin-top:16px"><a href="pcd-pharma-marketing-kit/" style="color:var(--brand-d);font-weight:600;display:inline-flex;align-items:center;gap:4px">View PCD Kit Packages ↗</a></p></article>
       <article class="card c4 rv" data-tilt><div class="blob"></div><span class="num">04</span><h3>Events &amp; Doctor Conferences</h3><p>Large-format visual aid displays for pharma expos, medical conferences, and exhibition stalls.</p><ul><li>Exhibition Backdrops</li><li>Medical Standees &amp; Roll-ups</li><li>Conference Banners</li></ul></article>
-      <article class="card c5 rv" data-tilt><div class="blob"></div><span class="num">05</span><h3>Digital E-Visual Aids &amp; Websites</h3><p>Your pharma brand online, moving and interactive across tablets and desktop screens.</p><ul><li>Digital E-Visual Aids (PDF/Tab)</li><li>Pharma Website Designing</li><li>Promotional Videos &amp; Reels</li></ul></article>
-      <article class="card c6 rv"><div><span class="num">06 — New</span><h3>PCD Franchise Ads (Meta &amp; Google)</h3><p>The same hand that designs your pharma creatives runs targeted PPC and lead campaigns for PCD franchise and third-party manufacturing inquiries.</p><ul><li>PCD Franchise Lead Generation</li><li>Google Search &amp; Display Ads</li><li>Facebook &amp; Instagram Pharma Ads</li></ul></div>
+      <article class="card c5 rv" data-tilt><div class="blob"></div><span class="num">05</span><h3>Digital E-Visual Aids &amp; Websites</h3><p>Your pharma brand online, moving and interactive across tablets and desktop screens.</p><ul><li>Digital E-Visual Aids (PDF/Tab)</li><li>Pharma Website Designing</li></ul></article>
+      <article class="card c7 rv" data-tilt><div class="blob"></div><span class="num">06</span><h3>Video Editing &amp; Reels</h3><p>Raw presenter footage turned into short videos with captions, motion graphics and sound for Instagram, YouTube and WhatsApp.</p><ul><li>Instagram Reels &amp; Shorts</li><li>PCD Franchise Video Ads</li><li>Captions &amp; Motion Graphics</li></ul></article>
+      <article class="card c6 rv"><div><span class="num">07 — New</span><h3>PCD Franchise Ads (Meta &amp; Google)</h3><p>The same hand that designs your pharma creatives runs targeted PPC and lead campaigns for PCD franchise and third-party manufacturing inquiries.</p><ul><li>PCD Franchise Lead Generation</li><li>Google Search &amp; Display Ads</li><li>Facebook &amp; Instagram Pharma Ads</li></ul></div>
         <div class="mini-dash"><div class="row"><span>Campaign reach</span><span>Weekly</span></div><div class="bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:84%"></i><i style="height:100%"></i></div></div>
       </article>
     </div>
@@ -525,10 +540,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">Portfolio</span><h2>Selected <em class="s">work.</em></h2></div>
-      <p>Visual aids, cartons, labels and brochures we have designed for pharma brands.</p>
+      <p>Visual aids, cartons, labels, brochures and websites designed for pharma and healthcare.</p>
     </div>
     <div class="filters rv" id="filters">
-      <button class="on" data-f="all">All</button><button data-f="print">Print</button><button data-f="pack">Packaging</button><button data-f="event">Events</button>
+      <button class="on" data-f="all">All</button><button data-f="print">Print</button><button data-f="pack">Packaging</button><button data-f="event">Events</button><button data-f="web">Websites</button>
     </div>
     <div class="works">
       <article class="work rv" data-c="print" data-tilt><div class="art"><img src="work/folding-visual-aid.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="NutrVelle folding visual aid, 3D view"></div><div class="meta"><b>Folding Visual Aid</b><span>Print</span></div></article>
@@ -543,7 +558,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <article class="work rv" data-c="print" data-tilt><div class="art"><img src="work/product-booklet.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="SlimPro Plus booklet, open pages, 3D view"></div><div class="meta"><b>Product Booklet</b><span>Print</span></div></article>
       <article class="work rv" data-c="print" data-tilt><div class="art"><img src="work/visual-aid-cover.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Sunmedix visual aid front cover"></div><div class="meta"><b>Visual Aid Cover</b><span>Print</span></div></article>
       <article class="work rv" data-c="print" data-tilt><div class="art"><img src="work/product-leaflet.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="NutrVelle product range leaflet"></div><div class="meta"><b>Product Range Leaflet</b><span>Print</span></div></article>
+      <a class="work wide rv" data-c="web" href="https://bateesi.netlify.app/" target="_blank" rel="noopener"><div class="art"><img src="work/website-dental.jpg" width="1400" height="630" loading="lazy" decoding="async" alt="Batteesi dental clinic website with an interactive 3D mouth"></div><div class="meta"><b>3D Dental Clinic Website</b><span>Visit website ↗</span></div></a>
     </div>
+  </div>
+</section>
+
+<section id="video" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Video Editing</span><h2>Reels that explain, <em class="s">and sell.</em></h2></div>
+      <p>Short clips from pharma videos we have edited, with captions, motion graphics and sound. Tap to play.</p>
+    </div>
+    <div class="reels">
+      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-pcd-franchise.jpg" src="work/video/reel-pcd-franchise.mp4" aria-label="PCD Franchise Ad, edited sample"></video><b>PCD Franchise Ad</b></div>
+      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-winter-cough.jpg" src="work/video/reel-winter-cough.mp4" aria-label="Respiratory Product Reel, edited sample"></video><b>Respiratory Product Reel</b></div>
+      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-derma-course.jpg" src="work/video/reel-derma-course.mp4" aria-label="Derma Range Reel, edited sample"></video><b>Derma Range Reel</b></div>
+      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-derma-rack.jpg" src="work/video/reel-derma-rack.mp4" aria-label="Chemist Counter Reel, edited sample"></video><b>Chemist Counter Reel</b></div>
+    </div>
+    <p class="reels-cta rv"><a href="#contact" class="btn btn-dark" data-enquire="Video Editing &amp; Reels">Get a video editing quote <span class="arr">↗</span></a></p>
   </div>
 </section>
 
@@ -774,7 +806,7 @@ document.querySelectorAll(".enq-form").forEach(f=>{
 });
 
 /* Every CTA button and card opens the pop-up */
-const CLICKABLE=".card,.work,.ad,.who>div,.step";
+const CLICKABLE=".card,.work:not(a),.ad,.who>div,.step";
 document.querySelectorAll(CLICKABLE).forEach(el=>{el.tabIndex=0;el.setAttribute("role","button");el.classList.add("clickable")});
 document.addEventListener("click",e=>{
   const cta=e.target.closest('a[href="#contact"],[data-enquire]');
@@ -785,6 +817,10 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(CLICKABLE)){e.preventDefault();e.target.click()}
 });
+
+/* Only one sample video plays at a time */
+const reels=[...document.querySelectorAll(".reel video")];
+reels.forEach(v=>v.addEventListener("play",()=>reels.forEach(o=>o!==v&&o.pause())));
 
 /* ============ WHATSAPP CHAT BOX ============ */
 const wa=document.getElementById("wa"),waBtn=document.getElementById("wa-btn");
