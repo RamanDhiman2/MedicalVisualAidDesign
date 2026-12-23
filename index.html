@@ -344,11 +344,12 @@ header{position:fixed;inset:14px 0 auto 0;z-index:50}
 
 /* video */
 .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.reel{border-radius:var(--r);background:var(--paper);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
+.reel{position:relative;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
 .reel video{display:block;width:100%;aspect-ratio:9/16;background:#0d1614;object-fit:cover}
+.snd{position:absolute;top:12px;left:12px;padding:8px 12px;border:0;border-radius:999px;background:rgba(13,22,20,.78);color:#fff;font:600 12.5px var(--body);cursor:pointer}
 .reel b{display:block;padding:16px 18px;font-family:var(--display);font-size:16px;letter-spacing:-.02em}
 .reels-cta{margin-top:28px}
-@media(max-width:900px){.reels{grid-template-columns:1fr 1fr;gap:12px}.reel b{padding:12px 14px;font-size:14px}}
+@media(max-width:900px){.reels{grid-template-columns:1fr 1fr;gap:12px}.reel b{padding:12px 14px;font-size:14px}.snd{top:8px;left:8px;padding:6px 9px;font-size:11px}}
 
 /* ads */
 .ads{background:var(--paper);border-block:1px solid var(--line)}
@@ -567,13 +568,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">Video Editing</span><h2>Reels that explain, <em class="s">and sell.</em></h2></div>
-      <p>Short clips from pharma videos we have edited, with captions, motion graphics and sound. Tap to play.</p>
+      <p>Short clips from pharma videos we have edited, with captions, motion graphics and sound. Tap the sound button to hear them.</p>
     </div>
     <div class="reels">
-      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-pcd-franchise.jpg" src="work/video/reel-pcd-franchise.mp4" aria-label="PCD Franchise Ad, edited sample"></video><b>PCD Franchise Ad</b></div>
-      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-winter-cough.jpg" src="work/video/reel-winter-cough.mp4" aria-label="Respiratory Product Reel, edited sample"></video><b>Respiratory Product Reel</b></div>
-      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-derma-course.jpg" src="work/video/reel-derma-course.mp4" aria-label="Derma Range Reel, edited sample"></video><b>Derma Range Reel</b></div>
-      <div class="reel rv"><video controls playsinline preload="none" poster="work/video/reel-derma-rack.jpg" src="work/video/reel-derma-rack.mp4" aria-label="Chemist Counter Reel, edited sample"></video><b>Chemist Counter Reel</b></div>
+      <div class="reel rv"><video controls muted loop playsinline preload="none" poster="work/video/reel-pcd-franchise.jpg" src="work/video/reel-pcd-franchise.mp4" aria-label="PCD Franchise Ad, edited sample"></video><button type="button" class="snd">🔇 Tap for sound</button><b>PCD Franchise Ad</b></div>
+      <div class="reel rv"><video controls muted loop playsinline preload="none" poster="work/video/reel-winter-cough.jpg" src="work/video/reel-winter-cough.mp4" aria-label="Respiratory Product Reel, edited sample"></video><button type="button" class="snd">🔇 Tap for sound</button><b>Respiratory Product Reel</b></div>
+      <div class="reel rv"><video controls muted loop playsinline preload="none" poster="work/video/reel-derma-course.jpg" src="work/video/reel-derma-course.mp4" aria-label="Derma Range Reel, edited sample"></video><button type="button" class="snd">🔇 Tap for sound</button><b>Derma Range Reel</b></div>
+      <div class="reel rv"><video controls muted loop playsinline preload="none" poster="work/video/reel-derma-rack.jpg" src="work/video/reel-derma-rack.mp4" aria-label="Chemist Counter Reel, edited sample"></video><button type="button" class="snd">🔇 Tap for sound</button><b>Chemist Counter Reel</b></div>
     </div>
     <p class="reels-cta rv"><a href="#contact" class="btn btn-dark" data-enquire="Video Editing &amp; Reels">Get a video editing quote <span class="arr">↗</span></a></p>
   </div>
@@ -818,9 +819,26 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(CLICKABLE)){e.preventDefault();e.target.click()}
 });
 
-/* Only one sample video plays at a time */
+/* Sample videos play muted while on screen; only one has sound at a time */
 const reels=[...document.querySelectorAll(".reel video")];
-reels.forEach(v=>v.addEventListener("play",()=>reels.forEach(o=>o!==v&&o.pause())));
+const reelsSeen=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting})=>{
+  v.seen=isIntersecting;
+  if(!isIntersecting)v.pause();
+  else if(!v.stopped)v.play().catch(()=>{});
+}),{threshold:.4});
+reels.forEach(v=>{
+  const b=v.nextElementSibling;
+  v.muted=true;
+  b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.volume=v.volume||1;v.play()}});
+  v.addEventListener("volumechange",()=>{
+    const on=!v.muted&&v.volume>0;
+    b.textContent=on?"🔊 Sound on":"🔇 Tap for sound";
+    if(on)reels.forEach(o=>{if(o!==v)o.muted=true});
+  });
+  v.addEventListener("pause",()=>{if(v.seen)v.stopped=true}); // paused by the viewer: do not restart on scroll
+  v.addEventListener("play",()=>{v.stopped=false});
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)reelsSeen.observe(v);
+});
 
 /* ============ WHATSAPP CHAT BOX ============ */
 const wa=document.getElementById("wa"),waBtn=document.getElementById("wa-btn");
