@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/visual-aid-design/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/pharma-packaging-design/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/pcd-pharma-marketing-kit/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -104,5 +104,37 @@
       <image:loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/work/product-leaflet.jpg</image:loc>
       <image:title>NutrVelle product range leaflet</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/pharma-lbl-design/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/work/samples/lbl-sample.jpg</image:loc>
+      <image:title>Sample pharma LBL design</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/doctor-reminder-card-design/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/work/samples/catch-cover-sample.jpg</image:loc>
+      <image:title>Sample pharma catch cover design</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/pharma-video-editing/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/pharma-visual-aid-sample-pdf/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/work/samples/sample-page-2.jpg</image:loc>
+      <image:title>Sample pharma visual aid product page</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ramandhiman2.github.io/MedicalVisualAidDesign/privacy-policy/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
