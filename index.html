@@ -639,21 +639,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="step rv"><h3>Visual Aid Design</h3><p><b style="font:700 34px var(--display);color:var(--brand-d)">₹250</b> per page</p><p>Print or tablet layout, with print-ready and editable files.</p><p style="margin-top:12px"><a href="visual-aid-design/" style="color:var(--brand-d);font-weight:600">Visual aid details ↗</a></p></div>
       <div class="step rv"><h3>LBL Design</h3><p><b style="font:700 34px var(--display);color:var(--brand-d)">₹250</b> per page</p><p>Leave behind leaflets. A two-side LBL is two pages.</p><p style="margin-top:12px"><a href="pharma-lbl-design/" style="color:var(--brand-d);font-weight:600">LBL details ↗</a></p></div>
       <div class="step rv"><h3>Medicine Carton Design</h3><p><b style="font:700 34px var(--display);color:var(--brand-d)">₹300</b> per carton</p><p>Artwork fitted to your printer’s die-line.</p><p style="margin-top:12px"><a href="pharma-packaging-design/" style="color:var(--brand-d);font-weight:600">Packaging details ↗</a></p></div>
-      <div class="step rv"><h3>PCD Marketing Kit</h3><p><b style="font:700 34px var(--display);color:var(--brand-d)">₹2,000</b> per kit onwards</p><p>Basic matching set. Visual aid pages are added to the quote.</p><p style="margin-top:12px"><a href="pcd-pharma-marketing-kit/" style="color:var(--brand-d);font-weight:600">PCD kit details ↗</a></p></div>
+      <div class="step rv"><h3>PCD Marketing Kit</h3><p><b style="font:700 34px var(--display);color:var(--brand-d)">₹5,000</b> per kit onwards</p><p>Basic matching set. Visual aid pages are added to the quote.</p><p style="margin-top:12px"><a href="pcd-pharma-marketing-kit/" style="color:var(--brand-d);font-weight:600">PCD kit details ↗</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- CLIENT REVIEWS: hidden until real reviews are added. Replace the sample text with a real client's words, name and company (with permission), then delete the word "hidden". -->
-<section id="reviews" style="padding-top:0" hidden>
+<!-- CLIENT REVIEWS: sample text. Replace the words, name and company with a real client's (with permission), then remove that card's "Sample review" label. -->
+<section id="reviews" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <div><span class="eyebrow">Reviews</span><h2>What clients <em class="s">say.</em></h2></div>
+      <p>These are sample reviews that show the layout. Real client reviews will be added here soon.</p>
     </div>
     <div class="steps rates" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div class="step"><p>“Sample review about a visual aid project goes here.”</p><p style="margin-top:12px"><b>Client name, Company, City</b><br>SAMPLE, not a real client</p></div>
-      <div class="step"><p>“Sample review about a carton or label project goes here.”</p><p style="margin-top:12px"><b>Client name, Company, City</b><br>SAMPLE, not a real client</p></div>
-      <div class="step"><p>“Sample review about a PCD marketing kit goes here.”</p><p style="margin-top:12px"><b>Client name, Company, City</b><br>SAMPLE, not a real client</p></div>
+      <div class="step rv"><span class="chip" style="margin-bottom:16px">Sample review</span><p style="font-size:16px;color:var(--ink)">“The visual aid was clear and our reps found it easy to use with doctors.”</p><p style="margin-top:14px"><b>Client name</b><br>PCD pharma company, City</p></div>
+      <div class="step rv"><span class="chip" style="margin-bottom:16px">Sample review</span><p style="font-size:16px;color:var(--ink)">“The carton artwork matched our printer’s die-line and the files were ready to print.”</p><p style="margin-top:14px"><b>Client name</b><br>Pharma manufacturer, City</p></div>
+      <div class="step rv"><span class="chip" style="margin-bottom:16px">Sample review</span><p style="font-size:16px;color:var(--ink)">“We got the full marketing kit in one matching style for our new company.”</p><p style="margin-top:14px"><b>Client name</b><br>Pharma startup, City</p></div>
     </div>
   </div>
 </section>
@@ -842,7 +843,7 @@ document.querySelectorAll(".enq-form").forEach(f=>{
 });
 
 /* Every CTA button and card opens the pop-up */
-const CLICKABLE=".card,.work:not(a),.ad,.who>div,.step";
+const CLICKABLE=".card,.work:not(a),.ad,.who>div,#process .step,#pricing .step";
 document.querySelectorAll(CLICKABLE).forEach(el=>{el.tabIndex=0;el.setAttribute("role","button");el.classList.add("clickable")});
 document.addEventListener("click",e=>{
   const cta=e.target.closest('a[href="#contact"],[data-enquire]');
