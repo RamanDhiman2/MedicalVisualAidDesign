@@ -1,5 +1,5 @@
 /* Enquiry form for the service pages. Put <div id="lead-form" data-topic="..."></div> where it should show.
-   Add data-download="file.pdf" to give a download button after the form instead of opening WhatsApp.
+   Add data-download="Label|file,Label|file" to give download buttons after the form instead of opening WhatsApp.
    Saves the lead in Google Sheet and opens WhatsApp. The homepage form has the same two settings in its CONFIG. */
 (()=>{
 const WHATSAPP="919888135632";
@@ -21,14 +21,14 @@ box.innerHTML=`<form>
 <label>WhatsApp number<input name="phone" required type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" title="Enter a valid 10-digit Indian mobile number"></label>
 <div class="two"><label>State<select name="state" required><option value="">Select state</option>${STATES.map(s=>`<option>${s.replace(/&/g,"&amp;")}</option>`).join("")}</select></label>
 <label>City<input name="city" required autocomplete="address-level2" placeholder="Your city"></label></div>
-<button class="btn btn-dark" type="submit">${download?"Get the PDF":"Send enquiry"} ↗</button><p role="status" hidden></p></form>`;
+<button class="btn btn-dark" type="submit">${download?"Get the files":"Send enquiry"} ↗</button><p role="status" hidden></p></form>`;
 const form=box.firstElementChild,msg=form.querySelector("p");
 form.phone.addEventListener("input",()=>{form.phone.value=form.phone.value.replace(/\D/g,"").replace(/^(91|0)(?=[6-9]\d{9}$)/,"")});
 form.addEventListener("submit",async e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(form));
   const saved=fetch(LEAD_SHEET,{method:"POST",body:new URLSearchParams({topic,...d,page:location.pathname}),keepalive:true}).then(r=>r.json()).then(r=>r.ok===true).catch(()=>false);
-  if(download){box.innerHTML=`<form><p role="status">Thank you. Your PDF is ready.</p><a class="btn btn-dark" href="${download}" download>Download PDF ↓</a></form>`;return}
+  if(download){box.innerHTML=`<form><p role="status">Thank you. Your files are ready.</p>${download.split(",").map(x=>x.split("|")).map(([label,file])=>`<a class="btn btn-dark" href="${file}" download>${label} ↓</a>`).join("")}</form>`;return}
   window.open(`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`New enquiry — ${topic}\nName: ${d.name}\nWhatsApp: ${d.phone}\nState: ${d.state}\nCity: ${d.city}`),"_blank","noopener");
   msg.textContent="Your enquiry is ready in WhatsApp. Press send there and we'll reply soon.";
   msg.hidden=false;
